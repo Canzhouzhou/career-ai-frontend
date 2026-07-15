@@ -1,0 +1,445 @@
+/* 浅雾面：大背景=图二 Misty Blue→Pearl Gray；雾面块=图三 Ice Crystal→Aurora 薄荷 */
+:root {
+  /* 页面大背景：多层晕染 + 长段线性，避免上下两色「硬切」 */
+  --cp-page-bg:
+    radial-gradient(ellipse 115% 95% at 50% 30%, rgba(225, 245, 254, 0.88) 0%, rgba(232, 250, 252, 0.42) 40%, transparent 68%),
+    radial-gradient(ellipse 90% 75% at 92% 8%, rgba(224, 247, 250, 0.38) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 70% at 6% 92%, rgba(236, 254, 255, 0.32) 0%, transparent 55%),
+    linear-gradient(
+      180deg,
+      #d8f3fa 0%,
+      #def5fb 11%,
+      #e4f4fa 23%,
+      #eaf2f7 36%,
+      #eef0f4 49%,
+      #f1eff2 62%,
+      #f3f2f3 76%,
+      #f5f4f4 90%,
+      #f5f5f5 100%
+    );
+  /* Aurora 雾面主色（工作台 / 统计卡 / 能力雷达等统一块面） */
+  --cp-aurora: #e1f5fe;
+  --cp-aurora-soft: #eaf7fd;
+  --cp-aurora-deep: #d4eef9;
+  --cp-aurora-glow: rgba(225, 245, 254, 0.65);
+  /* 图三：类「统计卡 / 主按钮」雾面表层 */
+  --cp-mist-surface: linear-gradient(180deg, #e1f5fe 0%, #e0f7f4 100%);
+  --cp-mist-surface-soft: linear-gradient(
+    165deg,
+    rgba(225, 245, 254, 0.94) 0%,
+    rgba(224, 247, 244, 0.9) 48%,
+    rgba(232, 250, 248, 0.92) 100%
+  );
+
+  --cp-bg: #ecf8fb;
+  --cp-bg-elevated: #f0fbfc;
+  --cp-surface: #e8f7fa;
+  --cp-card: rgba(225, 245, 254, 0.88);
+  --cp-border: rgba(100, 116, 139, 0.1);
+  --cp-border-light: rgba(203, 213, 225, 0.85);
+  /* 正文略浅，减轻「死黑」 */
+  --cp-text: #334155;
+  --cp-muted: #7b8a9e;
+  --cp-muted-soft: #94a3b8;
+  /* 专业蓝（参考图主色），用于交互与数据强调 */
+  --cp-saas: #5b7cff;
+  --cp-saas-soft: rgba(91, 124, 255, 0.09);
+  --cp-saas-glow: rgba(91, 124, 255, 0.12);
+  --cp-accent: #5b7cff;
+  --cp-accent-hover: #4a6aee;
+  --cp-accent-soft: var(--cp-saas-soft);
+  --cp-primary: var(--cp-accent);
+  --cp-primary-soft: var(--cp-accent-soft);
+  /* 侧栏：与图二底色拉齐（不改变导航项彩色语义） */
+  --cp-sidebar: rgba(224, 247, 250, 0.9);
+  --cp-sidebar-text: #475569;
+  --cp-sidebar-active: #5b7cff;
+  --cp-radius: 16px;
+  --cp-radius-sm: 12px;
+  --cp-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --cp-shadow-md: 0 12px 40px rgba(15, 23, 42, 0.08);
+  --cp-shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.06);
+  --cp-space-page: clamp(20px, 3vw, 32px);
+  --cp-space-section: 22px;
+  --cp-space-block: 18px;
+  --cp-blur: 20px;
+
+  --el-color-primary: #6478c4;
+  --el-color-primary-light-3: #8b9bd4;
+  --el-color-primary-light-5: #a8b4de;
+  --el-color-primary-light-7: #c5cce8;
+  --el-color-primary-light-8: #d9ddf0;
+  --el-color-primary-light-9: #eef0f8;
+  --el-color-primary-dark-2: #5262a6;
+  --el-border-radius-base: 12px;
+  --el-font-family:
+    'DM Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* Element 全局：与图二/图三同系 */
+  --el-bg-color: #ecf8fb;
+  --el-bg-color-page: #e8f7fa;
+  --el-fill-color-blank: #dff6f8;
+  --el-text-color-primary: #334155;
+  --el-text-color-regular: #475569;
+  --el-text-color-secondary: #7b8a9e;
+  --el-text-color-placeholder: #a8b4c6;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+#app {
+  background: transparent;
+}
+
+body {
+  font-family: var(--el-font-family);
+  background: var(--cp-page-bg);
+  /* fixed 在部分浏览器中与层叠/异步路由组合易引发重绘异常，改为随页面滚动 */
+  background-attachment: scroll;
+  color: var(--cp-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 主内容区网格 + 柔光（由 MainLayout .main-wrap 叠加） */
+.page-title {
+  font-size: clamp(1.28rem, 2vw, 1.45rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  margin: 0 0 8px;
+  color: var(--cp-text);
+}
+
+.page-desc {
+  color: var(--cp-muted);
+  font-size: 0.93rem;
+  line-height: 1.58;
+  margin: 0 0 var(--cp-space-section);
+  max-width: 62ch;
+}
+
+/* 雾面卡片：图三色（冰晶蓝 → 薄荷雾） */
+.cp-card {
+  background: var(--cp-mist-surface-soft);
+  border-radius: var(--cp-radius);
+  box-shadow:
+    0 4px 28px rgba(45, 212, 191, 0.07),
+    0 1px 0 rgba(255, 255, 255, 0.55) inset;
+  padding: clamp(18px, 2.2vw, 24px);
+  border: 1px solid rgba(165, 214, 228, 0.45);
+  backdrop-filter: blur(var(--cp-blur));
+  -webkit-backdrop-filter: blur(var(--cp-blur));
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* 悬停仅略加强阴影，避免整块位移触发重绘与嵌套卡片乱跳 */
+.cp-card:hover {
+  box-shadow:
+    0 8px 28px rgba(56, 189, 248, 0.09),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  border-color: rgba(125, 200, 230, 0.52);
+}
+
+/* 工作台等需要略强反馈时再叠此类 */
+.lift {
+  transition: box-shadow 0.2s ease;
+}
+
+.cp-card.lift:hover {
+  box-shadow: var(--cp-shadow-md) !important;
+}
+
+.pre-wrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+  .page-desc {
+    margin-bottom: 16px;
+  }
+}
+
+/* 页面容器：淡色晕染（去掉持续动画，减轻重绘） */
+.page-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(8px, 1.2vw, 16px) clamp(4px, 1vw, 12px) clamp(20px, 2.5vw, 32px);
+  border-radius: 22px;
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(225, 245, 254, 0.35) 0%,
+    rgba(232, 250, 247, 0.42) 45%,
+    rgba(240, 253, 250, 0.28) 100%
+  );
+  border: 1px solid rgba(165, 214, 228, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-card,
+  .cp-card:hover,
+  .cp-card.lift:hover {
+    transition: none;
+  }
+}
+
+/* 主内容区 / 登录页共用：柔光斑漂浮 */
+@keyframes cp-ambient-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(14px, -12px) scale(1.04);
+  }
+  66% {
+    transform: translate(-10px, 10px) scale(0.98);
+  }
+}
+
+.cp-ambient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  opacity: 0.38;
+  animation: cp-ambient-float 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-ambient-blob {
+    animation: none !important;
+    opacity: 0.2;
+  }
+}
+
+/* 登录 / 注册全屏底 */
+.auth-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-page .auth-foreground {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-page .auth-blobs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.auth-page .auth-blobs .cp-ambient-blob.auth-a {
+  width: 200px;
+  height: 200px;
+  background: rgba(125, 211, 252, 0.4);
+  top: -8%;
+  right: 0;
+  animation-delay: 0s;
+}
+
+.auth-page .auth-blobs .cp-ambient-blob.auth-b {
+  width: 160px;
+  height: 160px;
+  background: rgba(153, 246, 228, 0.3);
+  bottom: 10%;
+  left: -4%;
+  animation-delay: -7s;
+}
+
+.auth-page .auth-blobs .cp-ambient-blob.auth-c {
+  width: 130px;
+  height: 130px;
+  background: rgba(186, 230, 253, 0.38);
+  top: 48%;
+  left: 40%;
+  animation-delay: -12s;
+}
+
+/* ---------- 全站实体按钮：统一 Aurora #E1F5FE 雾面（各页 primary / default / info / success 等） ---------- */
+.el-button--primary:not(.is-link):not(.is-text),
+.el-button--default:not(.is-link):not(.is-text),
+.el-button--info:not(.is-link):not(.is-text),
+.el-button--success:not(.is-link):not(.is-text),
+.el-button--warning:not(.is-link):not(.is-text),
+.el-button--danger:not(.is-link):not(.is-text) {
+  background: linear-gradient(165deg, var(--cp-aurora-soft) 0%, var(--cp-aurora) 42%, var(--cp-aurora-deep) 100%);
+  border: 1px solid rgba(125, 200, 230, 0.48);
+  color: #1e293b !important;
+  box-shadow:
+    0 3px 14px rgba(56, 189, 248, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.el-button--primary:not(.is-link):not(.is-text) span,
+.el-button--default:not(.is-link):not(.is-text) span,
+.el-button--info:not(.is-link):not(.is-text) span,
+.el-button--success:not(.is-link):not(.is-text) span,
+.el-button--warning:not(.is-link):not(.is-text) span,
+.el-button--danger:not(.is-link):not(.is-text) span {
+  color: inherit;
+}
+
+.el-button--primary:not(.is-link):not(.is-text):hover,
+.el-button--default:not(.is-link):not(.is-text):hover,
+.el-button--info:not(.is-link):not(.is-text):hover,
+.el-button--success:not(.is-link):not(.is-text):hover,
+.el-button--warning:not(.is-link):not(.is-text):hover,
+.el-button--danger:not(.is-link):not(.is-text):hover {
+  background: linear-gradient(165deg, #f0fbff 0%, #dff6fc 38%, #d4eef9 100%);
+  border-color: rgba(94, 200, 220, 0.55);
+  filter: none;
+}
+
+.el-button--primary:not(.is-link):not(.is-text):focus-visible,
+.el-button--default:not(.is-link):not(.is-text):focus-visible,
+.el-button--info:not(.is-link):not(.is-text):focus-visible,
+.el-button--success:not(.is-link):not(.is-text):focus-visible,
+.el-button--warning:not(.is-link):not(.is-text):focus-visible,
+.el-button--danger:not(.is-link):not(.is-text):focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.42);
+  outline-offset: 1px;
+}
+
+.el-button--primary.is-disabled,
+.el-button--primary.is-disabled:hover,
+.el-button--default.is-disabled,
+.el-button--default.is-disabled:hover,
+.el-button--info.is-disabled,
+.el-button--info.is-disabled:hover,
+.el-button--success.is-disabled,
+.el-button--success.is-disabled:hover,
+.el-button--warning.is-disabled,
+.el-button--warning.is-disabled:hover,
+.el-button--danger.is-disabled,
+.el-button--danger.is-disabled:hover {
+  background: #f1f5f9 !important;
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+/* 浅色描边按钮（plain）：全类型统一 Aurora 底 */
+.el-button.is-plain:not(.is-link):not(.is-text) {
+  background: rgba(225, 245, 254, 0.82) !important;
+  border: 1px solid rgba(125, 200, 230, 0.48) !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.07);
+}
+
+.el-button.is-plain:not(.is-link):not(.is-text):hover {
+  background: linear-gradient(135deg, rgba(207, 250, 254, 0.88) 0%, rgba(224, 247, 244, 0.82) 100%) !important;
+  border-color: rgba(94, 200, 210, 0.52) !important;
+  color: #0f172a !important;
+}
+
+.el-button.is-plain.is-disabled,
+.el-button.is-plain.is-disabled:hover {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  box-shadow: none !important;
+}
+
+/* ========== Element Plus 雾面：输入、表格、弹层等减少纯白 ========== */
+.el-input__wrapper,
+.el-textarea__inner {
+  background: linear-gradient(180deg, rgba(240, 253, 255, 0.92) 0%, rgba(224, 247, 244, 0.9) 100%) !important;
+  box-shadow: 0 0 0 1px rgba(150, 210, 220, 0.45) inset !important;
+}
+
+.el-input__wrapper:hover,
+.el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px rgba(94, 200, 190, 0.45) inset !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px rgba(45, 180, 170, 0.55) inset, 0 0 0 3px rgba(167, 243, 208, 0.22) !important;
+}
+
+.el-select__wrapper {
+  background: linear-gradient(180deg, rgba(240, 253, 255, 0.92) 0%, rgba(224, 247, 244, 0.92) 100%) !important;
+  box-shadow: 0 0 0 1px rgba(150, 210, 220, 0.45) inset !important;
+}
+
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px rgba(94, 200, 190, 0.45) inset !important;
+}
+
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px rgba(45, 180, 170, 0.55) inset, 0 0 0 3px rgba(167, 243, 208, 0.22) !important;
+}
+
+.el-table {
+  --el-table-bg-color: rgba(224, 247, 250, 0.4);
+  --el-table-tr-bg-color: rgba(232, 250, 248, 0.55);
+  --el-table-header-bg-color: rgba(207, 250, 254, 0.45);
+  --el-table-row-hover-bg-color: rgba(204, 251, 241, 0.35);
+  --el-table-border-color: rgba(165, 214, 228, 0.4);
+  color: var(--cp-text);
+}
+
+.el-table th.el-table__cell {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.el-dialog,
+.el-drawer__body {
+  --el-dialog-bg-color: #e8f7fa;
+}
+
+.el-dialog {
+  background: linear-gradient(175deg, #e8fcff 0%, #ecfdf9 100%) !important;
+  border: 1px solid rgba(165, 214, 228, 0.45);
+  box-shadow: 0 24px 64px rgba(15, 118, 110, 0.1) !important;
+}
+
+.el-drawer__body {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ecfdf9 100%);
+}
+
+.el-tabs--border-card {
+  background: linear-gradient(165deg, rgba(224, 247, 250, 0.88) 0%, rgba(232, 250, 248, 0.85) 100%);
+  border-color: rgba(165, 214, 228, 0.38);
+}
+
+.el-tabs--border-card > .el-tabs__header {
+  background: rgba(207, 250, 254, 0.35);
+  border-bottom-color: rgba(165, 214, 228, 0.38);
+}
+
+.el-collapse {
+  --el-collapse-border-color: rgba(165, 214, 228, 0.42);
+}
+
+.el-collapse-item__header {
+  color: #475569;
+  background: transparent;
+}
+
+.el-card {
+  background: linear-gradient(165deg, rgba(225, 245, 254, 0.95) 0%, rgba(224, 247, 244, 0.9) 100%);
+  border-color: rgba(165, 214, 228, 0.4);
+}
+
+.el-pagination.is-background .el-pager li {
+  background-color: rgba(224, 247, 250, 0.85);
+}
+
+.el-pagination.is-background .el-pager li.is-active {
+  background: linear-gradient(135deg, #e1f5fe, #ccfbf1);
+  color: #334155;
+}

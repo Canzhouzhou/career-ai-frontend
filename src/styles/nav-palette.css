@@ -1,0 +1,262 @@
+/**
+ * 侧栏导航与「常用入口」一一对应的语义色（浅雾面、积极和谐）
+ * 与 Dashboard 整卡渐变、图标色保持一致
+ *
+ * 侧栏：el-menu 内首项为「导航」区块的 div，其后 li 顺序与 MainLayout 模板一致（Element 的 menu-item 不合并自定义 class，故用 nth-child）
+ */
+
+/* ---------- 常用入口：整卡渐变 + 图标色 ---------- */
+.quick-item.quick-route--students {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 42%, #fff7ed 100%);
+}
+.quick-item.quick-route--students .qi-icon {
+  color: #f59e0b;
+}
+
+.quick-item.quick-route--jobs {
+  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 55%, #f5f3ff 100%);
+}
+.quick-item.quick-route--jobs .qi-icon {
+  color: #6366f1;
+}
+
+.quick-item.quick-route--matching {
+  background: linear-gradient(135deg, #ecfeff 0%, #e0f2fe 50%, #f0f9ff 100%);
+}
+.quick-item.quick-route--matching .qi-icon {
+  color: #0ea5e9;
+}
+
+.quick-item.quick-route--resume {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 45%, #f0fdfa 100%);
+}
+.quick-item.quick-route--resume .qi-icon {
+  color: #10b981;
+}
+
+.quick-item.quick-route--analysis {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 48%, #fffbeb 100%);
+}
+.quick-item.quick-route--analysis .qi-icon {
+  color: #f97316;
+}
+
+.quick-item.quick-route--career {
+  background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 50%, #faf5ff 100%);
+}
+.quick-item.quick-route--career .qi-icon {
+  color: #c026d3;
+}
+
+.quick-item.quick-route--reports {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 42%, #eff6ff 100%);
+}
+.quick-item.quick-route--reports .qi-icon {
+  color: #5b6e8a;
+}
+
+.quick-item.quick-route--ai {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #faf5ff 100%);
+}
+.quick-item.quick-route--ai .qi-icon {
+  color: #7c3aed;
+}
+
+.quick-item.quick-route--interview {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 38%, #ecfeff 100%);
+}
+.quick-item.quick-route--interview .qi-icon {
+  color: #14b8a6;
+}
+
+.quick-item.quick-route--users {
+  background: linear-gradient(135deg, #fdf4ff 0%, #f3e8ff 45%, #faf5ff 100%);
+}
+.quick-item.quick-route--users .qi-icon {
+  color: #a855f7;
+}
+
+/* ---------- 侧栏 li 顺序：1=区块标题 div，2=工作台 … 10=模拟面试；管理员另：12=学生档案 13=用户管理 ---------- */
+.side-menu.el-menu > li.el-menu-item:not(.is-active) {
+  color: #475569;
+}
+
+.side-menu.el-menu > li.el-menu-item.is-active {
+  font-weight: 600;
+}
+
+/* 2 工作台 */
+.side-menu.el-menu > li.el-menu-item:nth-child(2) .el-icon {
+  color: #3b82f6;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(2).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(59, 130, 246, 0.2) 0%,
+    rgba(59, 130, 246, 0.07) 100%
+  ) !important;
+  color: #1d4ed8 !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(2):hover {
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+
+/* 3 岗位 */
+.side-menu.el-menu > li.el-menu-item:nth-child(3) .el-icon {
+  color: #6366f1;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(3).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.22) 0%,
+    rgba(99, 102, 241, 0.08) 100%
+  ) !important;
+  color: #4338ca !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(3):hover {
+  background: rgba(99, 102, 241, 0.11) !important;
+}
+
+/* 4 人岗匹配 */
+.side-menu.el-menu > li.el-menu-item:nth-child(4) .el-icon {
+  color: #0ea5e9;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(4).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 165, 233, 0.2) 0%,
+    rgba(14, 165, 233, 0.07) 100%
+  ) !important;
+  color: #0369a1 !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(4):hover {
+  background: rgba(14, 165, 233, 0.1) !important;
+}
+
+/* 5 职业规划 */
+.side-menu.el-menu > li.el-menu-item:nth-child(5) .el-icon {
+  color: #c026d3;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(5).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(192, 38, 211, 0.18) 0%,
+    rgba(192, 38, 211, 0.07) 100%
+  ) !important;
+  color: #a21caf !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(5):hover {
+  background: rgba(192, 38, 211, 0.09) !important;
+}
+
+/* 6 简历中心 */
+.side-menu.el-menu > li.el-menu-item:nth-child(6) .el-icon {
+  color: #10b981;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(6).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.22) 0%,
+    rgba(16, 185, 129, 0.08) 100%
+  ) !important;
+  color: #047857 !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(6):hover {
+  background: rgba(16, 185, 129, 0.11) !important;
+}
+
+/* 7 能力分析 */
+.side-menu.el-menu > li.el-menu-item:nth-child(7) .el-icon {
+  color: #f97316;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(7).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(249, 115, 22, 0.2) 0%,
+    rgba(249, 115, 22, 0.07) 100%
+  ) !important;
+  color: #c2410c !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(7):hover {
+  background: rgba(249, 115, 22, 0.1) !important;
+}
+
+/* 8 报告中心 */
+.side-menu.el-menu > li.el-menu-item:nth-child(8) .el-icon {
+  color: #5b6e8a;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(8).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(91, 110, 138, 0.16) 0%,
+    rgba(148, 163, 184, 0.08) 100%
+  ) !important;
+  color: #334155 !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(8):hover {
+  background: rgba(100, 116, 139, 0.1) !important;
+}
+
+/* 9 AI 助手 */
+.side-menu.el-menu > li.el-menu-item:nth-child(9) .el-icon {
+  color: #7c3aed;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(9).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.2) 0%,
+    rgba(124, 58, 237, 0.07) 100%
+  ) !important;
+  color: #6d28d9 !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(9):hover {
+  background: rgba(124, 58, 237, 0.1) !important;
+}
+
+/* 10 模拟面试 */
+.side-menu.el-menu > li.el-menu-item:nth-child(10) .el-icon {
+  color: #14b8a6;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(10).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 184, 166, 0.2) 0%,
+    rgba(20, 184, 166, 0.07) 100%
+  ) !important;
+  color: #0f766e !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(10):hover {
+  background: rgba(20, 184, 166, 0.1) !important;
+}
+
+/* 12 学生档案（管理员；第 11 项为「管理」div） */
+.side-menu.el-menu > li.el-menu-item:nth-child(12) .el-icon {
+  color: #f59e0b;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(12).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.22) 0%,
+    rgba(245, 158, 11, 0.08) 100%
+  ) !important;
+  color: #b45309 !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(12):hover {
+  background: rgba(245, 158, 11, 0.11) !important;
+}
+
+/* 13 用户管理 */
+.side-menu.el-menu > li.el-menu-item:nth-child(13) .el-icon {
+  color: #a855f7;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(13).is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(168, 85, 247, 0.2) 0%,
+    rgba(168, 85, 247, 0.07) 100%
+  ) !important;
+  color: #7e22ce !important;
+}
+.side-menu.el-menu > li.el-menu-item:nth-child(13):hover {
+  background: rgba(168, 85, 247, 0.1) !important;
+}
